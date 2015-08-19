@@ -16,6 +16,7 @@ Show picture of top and bottom of board and factory set jumpers
 # Installing into the case
 ## connecting COM2
 ## connecting GPIO to COM3
+## NOTE regarding use of straight through vs null modem DB9 cables
 
 # Booting to Debian
 configure jumper

@@ -9,4 +9,4 @@ The Central Demand Response repository houses code used for the House Simulating
 
 ##Simulation
 
-##Further Documentation
+#Further Documentation

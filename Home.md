@@ -10,3 +10,4 @@ The Central Demand Response repository houses code used for the House Simulating
 ##Simulation
 
 #Further Documentation
+* [Configuring TS-7250-V2](https://github.com/zwgraham/Central-Demand-Response/wiki/Configuration-of-the-TS-7250-V2-Single-board-Computer)

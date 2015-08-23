@@ -1,43 +1,75 @@
 # Purpose
 The purpose of this document is to list out all steps necessary to configure a TS-7250-V2 PC/104 form factor single board computers. Technologic Systems, the manufacturer, ships the TS-7250-V2 with a Debian GNU/Linux (Wheezy) image. While the default software configuration shortens the learning curve for using these computers, they are unnecessary for our use-case. The reader is expected to have basic working knowledge of GNU/Linux, especially familiarity using a terminal. Instructions will assume the reader is working from a GNU/Linux workstation, but working from OS X or Windows is also possible.
 
+# Nomenclature for shell commands
+Just like with a real command shell, this article identifies running root commands with a pound-sign (#) and unprivileged commands with a dollar-sign ($).
+
+Example privileged command:
+
+    # /sbin/shutdown --poweroff now
+
+Example unprivileged command:
+
+    $ man 5 interfaces
+
+
+
 # Resources
 The following resources were used for writing this page:
-* [TS-7250-V2 Product Page](https://www.embeddedarm.com/products/board-detail.php?product=TS-7250-V2)
-* [TS-7250-V2 Manual](http://wiki.embeddedarm.com/wiki/TS-7250-V2)
-* [TS-7250-V2 FTP Repository](ftp://ftp.embeddedarm.com/ts-arm-sbc/ts-7250-v2-linux)
-* [Technologic Systems Marvell PXA16x Processor Linux Kernel Source](https://github.com/embeddedarm/linux-3.14-pxa16x)
+
+1. [TS-7250-V2 Product Page](https://www.embeddedarm.com/products/board-detail.php?product=TS-7250-V2)
+1. [TS-7250-V2 Manual](http://wiki.embeddedarm.com/wiki/TS-7250-V2)
+1. [TS-7250-V2 FTP Repository](ftp://ftp.embeddedarm.com/ts-arm-sbc/ts-7250-v2-linux)
+1. [Technologic Systems Marvell PXA16x Processor Linux Kernel Source](https://github.com/embeddedarm/linux-3.14-pxa16x)
 
 # As-shipped hardware configuration
 Show picture of top and bottom of board and factory set jumpers
 
 # Initial Start-up
+If powered on as is, the computer will boot into an initial ramdisk running busybox/linux. This OS image contains all of the Technologic-Systems-provided utilities to interact with the TS-7250-V2 hardware. However, its main function is to bootstrap a full-fledged OS image; such as, Debian GNU/Linux, which is also conveniently provided by the vendor. The computer will acquire an IP address through DHCP if connected to a LAN via ethernet. 
+
+You may access the TS-7250-V2 either via serial console or by Telnet.
+[Further Information](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Getting_Started)
+
+## Serial Console
+The serial console can either be accessed via RS-232 on the DB-9 port on the TS-7250-V2 or via CDC-ACM on the micro USB port also located on the board. The console device is selected by jumper JP2 on the board. If JP2 is on, the console accessible on the DB-9 connector and if JP2 is off, the console is accessible on the micro USB connector. 
+* [Jumper Information](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Jumpers)
+* [Serial Console Information](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Option_2:_Serial_Console)
+
+The console runs at 115200 baud, 8 bits, no parity, no stop bits, and no flow control.
+
+## Telnet
+The author would like to encourage the reader to not use Telnet and to heed the later instructions on how to disable it. Telnet is insecure, but can be convenient in some cases, however it is prudent to use more secure replacements (Open Secure SHell - ssh).
+* [Caveat Emptor](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Option_1:_Telnet)
 
 # Installing into the case
 ## connecting COM2
 ## connecting GPIO to COM3
 ## NOTE regarding use of straight through vs null modem DB9 cables
 
-# Booting to Debian
-configure jumper
+# Booting Debian
+Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash storage.
+
+## Installing the micro SD card
+
+## Configuring Debian Networking from busybox/linux
+
+## Set initrd to boot Debian
 
 # Debian Configuration
-## Ethernet configuration
+## Network Configuration
+### Working behind a proxy server
 ## Configure time
-## Write time to hardware RTC
-## Import Debian GPG keys
+### Write time to hardware RTC
 ## Setting Root User's Password
 ## Adding a non-privileged user and password
-
+## Import Debian Software Repo GPG keys
 ## Update software
-### Working with a campus proxy server
-
 ## Disable default services
 ### apache2
 ### telnet
 ### avahi
 ### NFS
-
 ## Enable Other Services
 ### Secure Shell (ssh)
 Disable root user login
@@ -51,7 +83,11 @@ upload your ssh key
 
 ## Write the kernel to the SD Card
 
-
+# Compile evgpioctl
+## Download source
+## Compile
+## Install and set permissions
+suid
 # Running our python software
 ## setup virtualenv
 ## run software

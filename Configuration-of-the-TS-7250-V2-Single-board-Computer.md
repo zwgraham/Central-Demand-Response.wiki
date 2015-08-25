@@ -36,7 +36,12 @@ The serial console can either be accessed via RS-232 on the DB-9 port on the TS-
 * [Jumper Information](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Jumpers)
 * [Serial Console Information](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Option_2:_Serial_Console)
 
-The console runs at 115200 baud, 8 bits, no parity, no stop bits, and no flow control.
+The console runs with the following configuration:
+* 115200 baud
+* 8 data bits
+* no parity
+* 1 stop bit
+* no flow control
 
 ## Telnet
 The author would like to encourage the reader to not use Telnet and to heed the later instructions on how to disable it. Telnet is insecure, but can be convenient in some cases, however it is prudent to use more secure replacements (Open Secure SHell - ssh).
@@ -51,14 +56,20 @@ The author would like to encourage the reader to not use Telnet and to heed the 
 Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash storage.
 
 ## Installing the micro SD card
+The following images and captions describe how to install the micro SD card in it's slot.
 
 ## Configuring Debian Networking from busybox/linux
+If this is a fresh install and you do not have access to the serial console (for whatever reason), you will need to preconfigure networking for Debian. This can be done from the busybox/linux initrd or on a full-sized computer with the SD card in a card reader slot.
+
 
 ## Set initrd to boot Debian
+Along with the physical settings jumpers, Technologic Systems provides what are referred to a "soft jumpers" which are used for behavioral configuration (provide link to soft jumper stuff). As noted in the TS-7250-V2 manual, these jumpers are configurable using the provided tshwctl command. As noted in the provided link, to have the TS-7250-V2 boot directly into Debian installed on the SD card set the XXXXX soft jumper with the following command.
 
 # Debian Configuration
 ## Network Configuration
+man 5 interfaces
 ### Working behind a proxy server
+http_proxy, https_proxy, ftp_proxy
 ## Configure time
 ### Write time to hardware RTC
 ## Setting Root User's Password
@@ -67,9 +78,9 @@ Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash
 ## Update software
 ## Disable default services
 ### apache2
-### telnet
+### telnet/inetd
 ### avahi
-### NFS
+### NFS?
 ## Enable Other Services
 ### Secure Shell (ssh)
 Disable root user login
@@ -83,11 +94,12 @@ upload your ssh key
 
 ## Write the kernel to the SD Card
 
-# Compile evgpioctl
-## Download source
+# Control of GPIO
+## Download evgpioctl source
 ## Compile
 ## Install and set permissions
 suid
+
 # Running our python software
 ## setup virtualenv
 ## run software

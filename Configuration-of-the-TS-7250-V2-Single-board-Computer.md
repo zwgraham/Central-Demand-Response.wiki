@@ -71,9 +71,15 @@ man 5 interfaces
 ### Working behind a proxy server
 http_proxy, https_proxy, ftp_proxy
 ## Configure time
+When starting with a fresh Debian image, setting the time is not as simple as telling the TS-7250-V2 to use network time protocol (NTP) because the time difference is TOO LARGE. You will need to manually set the time and then store it to the hardware real time clock (RTC) .
 ### Write time to hardware RTC
+
+#Configure Users
 ## Setting Root User's Password
+Now that most of the basic settings have been configured, it's a good time to configure users and passwords. First set the root password.
 ## Adding a non-privileged user and password
+Once the root password is set
+#Update the installed packages
 ## Import Debian Software Repo GPG keys
 ## Update software
 ## Disable default services

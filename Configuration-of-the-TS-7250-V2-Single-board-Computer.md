@@ -26,10 +26,13 @@ The following resources were used for writing this page:
 Show picture of top and bottom of board and factory set jumpers
 
 # Initial Start-up
-If powered on as is, the computer will boot into an initial ramdisk running busybox/linux. This OS image contains all of the Technologic-Systems-provided utilities to interact with the TS-7250-V2 hardware. However, its main function is to bootstrap a full-fledged OS image; such as, Debian GNU/Linux, which is also conveniently provided by the vendor. The computer will acquire an IP address through DHCP if connected to a LAN via ethernet. 
+In order to boot the board to a usable state, an OS image needs to be mountable. This is done either by permanent hardware (eMMC flash chips) or by removable storage (micro SD Card). The default jumper position will boot from micro SD card. Without further configuration computer will boot into an initial ramdisk running busybox/linux. This OS image contains all of the Technologic-Systems-provided utilities to interact with the TS-7250-V2 hardware. However, its main function is to bootstrap a full-fledged OS image; such as, Debian GNU/Linux, which is also conveniently provided by the vendor. The computer will acquire an IP address through DHCP if connected to a LAN via ethernet. 
 
 You may access the TS-7250-V2 either via serial console or by Telnet.
 [Further Information](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Getting_Started)
+
+## Installing the micro SD card
+The following images and captions describe how to install the micro SD card in it's slot.
 
 ## Serial Console
 The serial console can either be accessed via RS-232 on the DB-9 port on the TS-7250-V2 or via CDC-ACM on the micro USB port also located on the board. The console device is selected by jumper JP2 on the board. If JP2 is on, the console accessible on the DB-9 connector and if JP2 is off, the console is accessible on the micro USB connector. 
@@ -53,14 +56,91 @@ The author would like to encourage the reader to not use Telnet and to heed the 
 ## NOTE regarding use of straight through vs null modem DB9 cables
 
 # Booting Debian
-Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash storage.
+Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash storage. From the initial RAM disk/initial RAM filesystem (initrd), you can boot to Debian by pressing ctrl-d or running the `exit` command. Reboot to get back to the initrd. Booting directly to Debian can be made a permanent option at a later step.
 
-## Installing the micro SD card
-The following images and captions describe how to install the micro SD card in it's slot.
+When first connecting to Debian, the root password is empty, just enter 'root' for the user name and you should not be prompted for a password.
 
-## Configuring Debian Networking from busybox/linux
+## Configuring Networking
 If this is a fresh install and you do not have access to the serial console (for whatever reason), you will need to preconfigure networking for Debian. This can be done from the busybox/linux initrd or on a full-sized computer with the SD card in a card reader slot.
 
+From Debian information about the network configuration is located by running
+
+    $ man 5 interfaces
+
+or you can visit the Debian documentation [online](https://www.debian.org/doc/manuals/debian-handbook/sect.network-config.en.html)
+
+The following paragraphs describe configuration steps that should be taken before permanently setting the TS-7250-V2 to always boot into Debian. The two following subsections describe two methods for editing the necessary config files.
+
+Technologic Systems ships TS-7250-V2 computers with either one or two network interfaces, default configuration handles two network interfaces. If your board has one network interface you should to modify the file `/ts/config` to tell initrd that you only have one physical Ethernet port. This will instruct the operating system to present you with one Ethernet interface, eth0, instead of two (eth0.1 and eth0.2)
+
+Append `CFG_2ETH="2"` to the `/ts/config` file. The end of the file should now look like this:
+
+    ## These boards include an onboard switch with 2 external ports.  By default
+    ## the switch will detect if it is on a known baseboard that supports the second
+    ## ethernet switch port, and set up VLAN rules to define eth0.1 and eth0.2.  The
+    ## other option is to configure the switch to pass through the packets to eth0
+    ## regarless of port.
+    ## 2 Disable VLAN and pass through to eth0
+    ## 1 Enable VLAN on all baseboards
+    ## 0 Enable VLAN on supported baseboards (Default)
+    #CFG_2ETH="1"
+    CFG_2ETH="2"
+
+The Debian network configuration file is `/etc/network/interfaces`, below is a sample configuration which sets up a single-homed (one ethernet port) TS-7250-V2 for automatically acquiring a DHCP address
+
+    # Used by ifup(8) and ifdown(8). See the interfaces(5) manpage or
+    # /usr/share/doc/ifupdown/examples for more information.
+
+    # We always want the loopback interface.
+    #
+    auto lo
+    iface lo inet loopback
+    
+    auto eth0
+    iface eth0 inet dhcp
+
+If you are running a board with two Ethernet interfaces (dual-homed), you'll want to configure both in `/etc/network/interfaces`. The following configuration example sets one Ethernet port to use DHCP and the other to have a static IP address:
+
+    # Used by ifup(8) and ifdown(8). See the interfaces(5) manpage or
+    # /usr/share/doc/ifupdown/examples for more information.
+    
+    # We always want the loopback interface.
+    #
+    auto lo
+    iface lo inet loopback
+    
+    allow-hotplug eth0.1
+    iface eth0.1 inet dhcp
+    
+    auto eth0.2
+    iface eth0.2 inet static
+    address 10.0.0.2
+    netmask 255.255.255.0
+
+For more specifics regarding configuring network interfaces in Debian see the aforementioned manuals.
+
+### Configuration via console
+First boot the TS-7250-V2 to the initrd. If connected to the serial console before booting the TS-7250-V2, you will see text similar to the following:
+
+    Welcome to minicom 2.7
+    
+    OPTIONS: I18n 
+    Compiled on Aug 17 2014, 17:46:40.
+    Port /dev/ttyUSB0, 16:45:37
+    
+    Press CTRL-A Z for help on special keys
+    >> TS-BOOTROM - built Apr 24 2014 11:38:03
+    >> Copyright (c) 2014, Technologic Systems
+    .
+    .
+    Uncompressing Linux... done, booting the kernel.
+    Booted to SD in 0.98s
+    Initramfs Web Interface: http://ts7250-xxxxxx.local
+    # 
+
+The pound symbol (#) on the first command prompt line indicates that you are logged in as the root user. The initrd comes with two editors installed vim-basic and nano. If you are unfamiliar with either of these two editors, you are encouraged to configure Debian networking as described in the next subsection "Configuration by mounting mciro SD Card to workstation."
+
+### Configuration by mounting micro SD Card to workstation
 
 ## Set initrd to boot Debian
 Along with the physical settings jumpers, Technologic Systems provides what are referred to a "soft jumpers" which are used for behavioral configuration (provide link to soft jumper stuff). As noted in the TS-7250-V2 manual, these jumpers are configurable using the provided tshwctl command. As noted in the provided link, to have the TS-7250-V2 boot directly into Debian installed on the SD card set the XXXXX soft jumper with the following command.

@@ -56,7 +56,7 @@ The author would like to encourage the reader to not use Telnet and to heed the 
 ## NOTE regarding use of straight through vs null modem DB9 cables
 
 # Booting Debian
-Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash storage. From the initial RAM disk/initial RAM filesystem (initrd), you can boot to Debian by pressing ctrl-d or running the `exit` command. Reboot to get back to the initrd. Booting directly to Debian can be made a permanent option at a later step.
+Debian Wheezy is provided on a micro SD card, or boards with soldered eMMC flash storage. From the initial RAM disk/initial RAM filesystem (initrd), you can boot to Debian by pressing `ctrl+d` or running the `exit` command. Reboot to get back to the initrd. Booting directly to Debian can be made a permanent option at a later step.
 
 When first connecting to Debian, the root password is empty, just enter 'root' for the user name and you should not be prompted for a password.
 

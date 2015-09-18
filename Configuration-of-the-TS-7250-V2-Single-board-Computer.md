@@ -96,7 +96,7 @@ The Debian network configuration file is `/etc/network/interfaces`, below is a s
     auto lo
     iface lo inet loopback
     
-    auto eth0
+    allow-hotplug eth0
     iface eth0 inet dhcp
 
 If you are running a board with two Ethernet interfaces (dual-homed), you'll want to configure both in `/etc/network/interfaces`. The following configuration example sets one Ethernet port to use DHCP and the other to have a static IP address:

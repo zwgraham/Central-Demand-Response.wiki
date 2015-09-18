@@ -143,7 +143,11 @@ The pound symbol (#) on the first command prompt line indicates that you are log
 ### Configuration by mounting micro SD Card to workstation
 
 ## Set initrd to boot Debian
-Along with the physical settings jumpers, Technologic Systems provides what are referred to a "soft jumpers" which are used for behavioral configuration (provide link to soft jumper stuff). As noted in the TS-7250-V2 manual, these jumpers are configurable using the provided tshwctl command. As noted in the provided link, to have the TS-7250-V2 boot directly into Debian installed on the SD card set the XXXXX soft jumper with the following command.
+Along with the physical settings jumpers, Technologic Systems provides what are referred to a "soft jumpers" which are used for behavioral configuration ([Manual](http://wiki.embeddedarm.com/wiki/TS-7250-V2#Initrd_.2F_Busybox)). As noted in the TS-7250-V2 manual, these jumpers are configurable using the provided tshwctl command. As noted in the provided link, to have the TS-7250-V2 boot directly into Debian installed on the SD card set the 'JP1' soft jumper with the following command:
+
+    # tshwctl --setjp=1
+ 
+If you wish to revert to the bare bones init    # tshwctl --removejp=1
 
 # Debian Configuration
 ## Network Configuration
@@ -154,13 +158,24 @@ http_proxy, https_proxy, ftp_proxy
 When starting with a fresh Debian image, setting the time is not as simple as telling the TS-7250-V2 to use network time protocol (NTP) because the time difference is TOO LARGE. You will need to manually set the time and then store it to the hardware real time clock (RTC) .
 
 IMPORTANT: Setting the appropriate time and properly configuring the RTC is imperative! If the time is not properly configured, you will run into hard-to-debug errors. EX1: Make is dependent on appropriate timekeeping across all development machines. EX2: python-virtualenv does not operate cleanly with inaccurate time.
-### Write time to hardware RTC
+
+### First: Configure System Time to UTC
+System time can be manually set using the date utility from a root comand prompt. We'll run the `date` command two different times to set the date and the time. Since the default timezone is UTC, we'll set the time using that zone.
+
+    # date --set 2015-08-30 //August 30, 2015
+    # date --set 21:20:00 // 9:20 pm
+
+To change your timezone, as root run `dpkg-reconfigure tzdata` and follow the instructions
+
+### Second: Confirm you were close by updating with NTP
+### Second: Write time to hardware RTC
 
 #Configure Users
 ## Setting Root User's Password
-Now that most of the basic settings have been configured, it's a good time to configure users and passwords. First set the root password.
+Now that most of the basic settings have been configured, it's a good time to configure users and passwords. 
+First set the root password, as root run the `passwd` command and follow the instructions. DOCUMENT THIS PASSWORD IN A SECURE MANNER.
 ## Adding a non-privileged user and password
-Once the root password is set
+Once the root password is set should go ahead and create a non-privleged user. This can be done by running the `adduser` command from a root command prompt. Follow the instructions, which should also include setting a password for this user. The author users 'dfr' as the unprivleged user.
 #Update the installed packages
 ## Import Debian Software Repo GPG keys
 ## Update software

@@ -155,6 +155,7 @@ man 5 interfaces
 ### Working behind a proxy server
 http_proxy, https_proxy, ftp_proxy
 ## Configure time
+SECTION IS NOT CORRECT ------ ALSO INQUIRE ABOUT Local NTP Daemons on campus
 When starting with a fresh Debian image, setting the time is not as simple as telling the TS-7250-V2 to use network time protocol (NTP) because the time difference is TOO LARGE. You will need to manually set the time and then store it to the hardware real time clock (RTC) .
 
 IMPORTANT: Setting the appropriate time and properly configuring the RTC is imperative! If the time is not properly configured, you will run into hard-to-debug errors. EX1: Make is dependent on appropriate timekeeping across all development machines. EX2: python-virtualenv does not operate cleanly with inaccurate time.

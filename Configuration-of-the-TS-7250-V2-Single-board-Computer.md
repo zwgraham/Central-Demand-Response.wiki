@@ -180,10 +180,20 @@ Once the root password is set should go ahead and create a non-privleged user. T
 ## Import Debian Software Repo GPG keys
 ## Update software
 ## Disable default services
-### apache2
+General formula for service `xyz` (`xyz` is the name as found in `/etc/init.d/xyz`)
+    # service xyz stop
+    [....] Stopping xyz daemon.... ok 
+    # update-rc.d xyz disable
+Note: some packages are also configured in /ts/config, play things safe and disable them in both locations
+### apache2 httpd
+There is also an http server embedded in the initrd, disable in /ts/config and as Debian daemon
 ### telnet/inetd
+Telnet is enabled on initrd and enabled by default on the debian image (port 2323), disable in /ts/config and as Debian daemon
 ### avahi
-### NFS?
+Diable in daemon config and /ts/config
+### NFS (Useful for development)
+Disable in daemon config and /ts/config
+
 ## Enable Other Services
 ### Secure Shell (ssh)
 Disable root user login

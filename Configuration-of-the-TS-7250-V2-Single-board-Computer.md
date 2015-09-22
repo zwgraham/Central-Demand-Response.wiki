@@ -167,19 +167,98 @@ System time can be manually set using the date utility from a root comand prompt
 
 To change your timezone, as root run `dpkg-reconfigure tzdata` and follow the instructions
 
-### Second: Confirm you were close by updating with NTP
+To ensure more precise timekeeping NTP is used
+    # ntpdate 0.us.pool.ntp.org
+
+
+
+### Second: Do better by updating with NTP
 ### Second: Write time to hardware RTC
 
-#Configure Users
-## Setting Root User's Password
+##Configure Users
+### Setting Root User's Password
 Now that most of the basic settings have been configured, it's a good time to configure users and passwords. 
 First set the root password, as root run the `passwd` command and follow the instructions. DOCUMENT THIS PASSWORD IN A SECURE MANNER.
-## Adding a non-privileged user and password
+### Adding a non-privileged user and password
 Once the root password is set should go ahead and create a non-privleged user. This can be done by running the `adduser` command from a root command prompt. Follow the instructions, which should also include setting a password for this user. The author users 'dfr' as the unprivleged user.
-#Update the installed packages
-## Import Debian Software Repo GPG keys
-## Update software
-## Disable default services
+##Update the installed packages
+Unfortunately if you just try to run `apt-get update` you will run into problems with missing GPG keys
+
+    # apt-get update
+    Hit http://ftp.us.debian.org wheezy Release.gpg
+    Hit http://ftp.us.debian.org wheezy Release
+    Hit http://ftp.us.debian.org wheezy/main Sources             
+    Hit http://ftp.us.debian.org wheezy/non-free Sources                           
+    Hit http://ftp.us.debian.org wheezy/main armel Packages                        
+    Hit http://ftp.us.debian.org wheezy/non-free armel Packages                    
+    Hit http://ftp.us.debian.org wheezy/main Translation-en                        
+    Hit http://ftp.us.debian.org wheezy/non-free Translation-en                    
+    Hit http://security.debian.org wheezy/updates Release.gpg                      
+    Hit http://security.debian.org wheezy/updates Release    
+    Hit http://security.debian.org wheezy/updates/main Sources
+    Hit http://security.debian.org wheezy/updates/main armel Packages
+    Hit http://security.debian.org wheezy/updates/main Translation-en
+    Reading package lists... Done                                                  
+    W: There is no public key available for the following key IDs:
+    7638D0442B90D010
+    W: There is no public key available for the following key IDs:
+    9D6D8F6BC857C906
+
+### Import Debian Software Repo GPG keys
+For some reason those missing keys are from Debian 8 (Jessie) and can be obtained easily. Copy and paste the Key IDs into the following example commands:
+
+    # gpg --recv-keys <PGP-key-ID>
+    # gpg -a --export <PGP-key-ID> | apt-key add -
+
+`<PGP-key-ID>` can be the last 8 characters of the ID of the key that is being imported.
+
+#### Example Using the keys from parent section
+    
+    # gpg --recv-keys 2b90d010
+    gpg: requesting key 2B90D010 from hkp server keys.gnupg.net
+    gpg: key 2B90D010: public key "Debian Archive Automatic Signing Key (8/jessie) <ftpmaster@debian.org>" imported
+    gpg: no ultimately trusted keys found
+    gpg: Total number processed: 1
+    gpg:               imported: 1  (RSA: 1)
+    # gpg --recv-keys C857C906
+    gpg: requesting key C857C906 from hkp server keys.gnupg.net
+    gpg: key C857C906: public key "Debian Security Archive Automatic Signing Key (8/jessie) <ftpmaster@debian.org>" imported
+    gpg: no ultimately trusted keys found
+    gpg: Total number processed: 1
+    gpg:               imported: 1  (RSA: 1)
+    # gpg -a --export 2b90d010 |apt-key add - 
+    OK
+    # gpg -a --export C857C906 |apt-key add -
+    OK
+    # apt-get update
+    Hit http://security.debian.org wheezy/updates Release.gpg 
+    Hit http://security.debian.org wheezy/updates Release     
+    Hit http://security.debian.org wheezy/updates/main Sources 
+    Hit http://security.debian.org wheezy/updates/main armel Packages            
+    Hit http://security.debian.org wheezy/updates/main Translation-en            
+    Hit http://ftp.us.debian.org wheezy Release.gpg                              
+    Hit http://ftp.us.debian.org wheezy Release
+    Hit http://ftp.us.debian.org wheezy/main Sources
+    Hit http://ftp.us.debian.org wheezy/non-free Sources
+    Hit http://ftp.us.debian.org wheezy/main armel Packages
+    Hit http://ftp.us.debian.org wheezy/non-free armel Packages
+    Hit http://ftp.us.debian.org wheezy/main Translation-en
+    Hit http://ftp.us.debian.org wheezy/non-free Translation-en
+    Reading package lists... Done                                                   
+
+### Update software
+The `apt-get update` command only updates the repository datases, you need to run `apt-get upgrade` to actually update installed software.
+
+    # apt-get upgrade
+    The following packages will be upgraded:
+        <snip>
+    125 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+    Need to get 79.8 MB of archives.
+    After this operation, 2665 kB disk space will be freed.
+    Do you want to continue [Y/n]? 
+
+Follow the prompt and press `Y<enter>` to continue with the update.
+### Disable default services
 General formula for service `xyz` (`xyz` is the name as found in `/etc/init.d/xyz`)
     # service xyz stop
     [....] Stopping xyz daemon.... ok 
@@ -198,7 +277,13 @@ Disable in daemon config and /ts/config
 ### Secure Shell (ssh)
 Disable root user login
 upload your ssh key
-### other
+### NTP 
+Edit ntp.conf to contain the following in order to join the US NTP zone.
+> server 0.us.pool.ntp.org iburst dynamic
+> server 1.us.pool.ntp.org iburst dynamic
+> server 2.us.pool.ntp.org iburst dynamic
+> server 3.us.pool.ntp.org iburst dynamic
+Enable ntp daemon
 
 # Backing up and restoring micro sd card images
 

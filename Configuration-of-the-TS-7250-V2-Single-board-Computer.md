@@ -273,8 +273,11 @@ Telnet is enabled on initrd and enabled by default on the debian image (port 232
 Diable in daemon config and /ts/config
 ### NFS (Useful for development)
 Disable in daemon config and /ts/config
+### X11-common/startx
 
-## Enable Other Services
+## Enable/Configuring Other Services
+### Hostname
+edit /etc/hostname and /etc/hosts
 ### Secure Shell (ssh)
 Disable root user login
 upload your ssh key

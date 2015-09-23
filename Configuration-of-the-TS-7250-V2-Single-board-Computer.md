@@ -297,6 +297,15 @@ Edit ntp.conf to contain the following in order to join the US NTP zone.
 
 Enable ntp daemon
 
+### DNS Configuration (UCSC)
+As documented on the UCSC Intranet, the following configuration should be used in `/etc/resolv/conf`
+
+    domain soe.ucsc.edu
+    search soe.ucsc.edu ucsc.edu
+    nameserver 128.114.48.21
+    nameserver 128.114.48.22
+    nameserver 128.114.48.23
+
 # Backing up and restoring micro sd card images
 
 

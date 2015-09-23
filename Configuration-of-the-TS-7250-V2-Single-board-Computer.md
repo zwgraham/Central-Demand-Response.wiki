@@ -278,15 +278,23 @@ Disable in daemon config and /ts/config
 ## Enable/Configuring Other Services
 ### Hostname
 edit /etc/hostname and /etc/hosts
+### lockdown xuarts on network
+add the following line to the /etc/rc.local file (before the line `exit 0`)
+
+    eval $(xuartctl --server --bind=127.0.0.1 2>&1)
+
+
 ### Secure Shell (ssh)
 Disable root user login
 upload your ssh key
 ### NTP 
 Edit ntp.conf to contain the following in order to join the US NTP zone.
-> server 0.us.pool.ntp.org iburst dynamic
-> server 1.us.pool.ntp.org iburst dynamic
-> server 2.us.pool.ntp.org iburst dynamic
-> server 3.us.pool.ntp.org iburst dynamic
+
+    server 0.us.pool.ntp.org iburst dynamic
+    server 1.us.pool.ntp.org iburst dynamic
+    server 2.us.pool.ntp.org iburst dynamic
+    server 3.us.pool.ntp.org iburst dynamic
+
 Enable ntp daemon
 
 # Backing up and restoring micro sd card images

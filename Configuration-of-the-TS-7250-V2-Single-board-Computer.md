@@ -306,6 +306,8 @@ As documented on the UCSC Intranet, the following configuration should be used i
     nameserver 128.114.48.22
     nameserver 128.114.48.23
 
+### Hostname
+
 # Backing up and restoring micro sd card images
 
 

@@ -279,10 +279,9 @@ Disable in daemon config and /ts/config
 ### Hostname
 edit /etc/hostname and /etc/hosts
 ### lockdown xuarts on network
-add the following line to the /etc/rc.local file (before the line `exit 0`)
+In /ts/config you can bind the xuartctl daemon to only listen to localhost
 
-    eval $(xuartctl --server --bind=127.0.0.1 2>&1)
-
+     CFG_XUARGS="--bind 127.0.0.1 --irq=100hz"
 
 ### Secure Shell (ssh)
 Disable root user login

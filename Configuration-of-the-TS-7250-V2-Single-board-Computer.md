@@ -268,7 +268,10 @@ Note: some packages are also configured in /ts/config, play things safe and disa
 ### apache2 httpd
 There is also an http server embedded in the initrd, disable in /ts/config and as Debian daemon
 ### telnet/inetd
-Telnet is enabled on initrd and enabled by default on the debian image (port 2323), disable in /ts/config and as Debian daemon
+Telnet is enabled on initrd and enabled by default on the debian image (port 2323), disable in /ts/config and through the Debian-specific inetd configuration manager:
+
+     # update-inetd --disable telnet
+
 ### avahi
 Diable in daemon config and /ts/config
 ### NFS (Useful for development)
